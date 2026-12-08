@@ -120,5 +120,19 @@ test("source tree contains zero Alfror references, leaked tokens, or invented de
     assert.equal(/\+44\s*7482/.test(text), false, `Found old reference phone in ${file}`);
     assert.equal(/(ghp_|vcp_)/.test(text), false, `Found token leak in ${file}`);
     assert.equal(/@qorvique/i.test(text), false, `Found unverified company email in ${file}`);
+    assert.equal(/\b(lorem ipsum|TBC|TBD)\b/i.test(text), false, `Found placeholder text in ${file}`);
   }
+});
+
+test("self-hosted fonts, metadataBase, and custom Qorvique favicon exist", () => {
+  const layoutText = fs.readFileSync(path.join(ROOT, "src/app/layout.tsx"), "utf8");
+  assert.match(layoutText, /next\/font\/local/);
+  assert.match(layoutText, /metadataBase:\s*new URL/);
+  assert.ok(fs.existsSync(path.join(ROOT, "src/app/fonts/inter-latin.woff2")));
+  assert.ok(fs.existsSync(path.join(ROOT, "src/app/fonts/plus-jakarta-sans-latin.woff2")));
+
+  const ico = fs.readFileSync(path.join(ROOT, "src/app/favicon.ico"));
+  assert.equal(ico.readUInt16LE(0), 0);
+  assert.equal(ico.readUInt16LE(2), 1);
+  assert.notEqual(ico.length, 15086, "favicon.ico must not be the stock Next.js starter icon");
 });

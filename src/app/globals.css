@@ -354,7 +354,7 @@ summary::-webkit-details-marker {
   display: none;
 }
 
-@media (max-width: 1240px) {
+@media (max-width: 1180px) {
   .q-desktop-nav { display: none; }
   .q-burger { display: inline-flex !important; }
 }

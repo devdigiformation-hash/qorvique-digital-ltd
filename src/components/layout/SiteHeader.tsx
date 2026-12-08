@@ -2,14 +2,8 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Heart, Menu, Phone, ShoppingBag } from "lucide-react";
+import { Heart, Menu, ShoppingBag } from "lucide-react";
 import { CATEGORIES } from "@/data/catalog";
-import {
-  BUSINESS_PHONE_DISPLAY,
-  BUSINESS_PHONE_TEL,
-  BUSINESS_WHATSAPP_URL,
-  COMPANY_NAME,
-} from "@/lib/format";
 import { BrandLogo } from "@/components/brand/BrandLogo";
 import { SearchBox } from "@/components/layout/SearchBox";
 import { useStore } from "@/components/store/StoreProvider";
@@ -20,45 +14,6 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-50 glass-frosted border-b">
-      {/* Top UK announcement & direct phone/WhatsApp utility bar */}
-      <div className="q-strip">
-        <div className="wrap py-2 flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2 font-medium">
-            <span
-              className="inline-block w-2 h-2 rounded-full bg-[#FF8A00]"
-              aria-hidden="true"
-            />
-            <span>
-              {COMPANY_NAME} &bull; UK Storefront Preview &bull; Prices in GBP (&pound;)
-            </span>
-          </div>
-          <div className="flex items-center gap-4 text-[0.8rem]">
-            <a
-              href={BUSINESS_PHONE_TEL}
-              className="inline-flex items-center gap-1.5"
-              aria-label={`Call ${COMPANY_NAME} on ${BUSINESS_PHONE_DISPLAY}`}
-            >
-              <Phone className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>{BUSINESS_PHONE_DISPLAY}</span>
-            </a>
-            <a
-              href={BUSINESS_WHATSAPP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hidden sm:inline-block"
-            >
-              WhatsApp Support
-            </a>
-            <Link href="/about" className="hidden md:inline-block">
-              About Us
-            </Link>
-            <Link href="/contact" className="hidden sm:inline-block">
-              Contact
-            </Link>
-          </div>
-        </div>
-      </div>
-
       {/* Main header row: burger + logo + search + wishlist + basket */}
       <div className="wrap py-3 flex items-center justify-between gap-3 md:gap-5">
         <div className="flex items-center gap-2.5 shrink-0">

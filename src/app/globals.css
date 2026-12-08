@@ -243,23 +243,7 @@
   transform: translateY(-1px);
 }
 
-/* ==================== UTILITY STRIP & HEADER ==================== */
-.q-strip {
-  background: var(--navy-deep);
-  color: #DCE7F5;
-  font-size: 0.8rem;
-  letter-spacing: 0.01em;
-}
-
-.q-strip a {
-  color: #FFFFFF;
-  font-weight: 600;
-}
-
-.q-strip a:hover {
-  text-decoration: underline;
-}
-
+/* ==================== HEADER ==================== */
 .q-suggest-open {
   animation: qFadeDown 0.18s var(--ease-spring);
 }
